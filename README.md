@@ -25,3 +25,14 @@ estadísticas mediante procesos e hilos concurrentes.
 ## Estado
 
 Proyecto en desarrollo.
+
+## Generador de registros (loggen)
+
+LogGen genera registros sinteticos de servidores web
+para probar el analizador LogPulse.
+
+### Compilacion
+
+```bash
+make loggen
+

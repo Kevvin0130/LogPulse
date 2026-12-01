@@ -1,0 +1,25 @@
+CC = gcc
+
+CFLAGS = -Wall -Wextra -Wpedantic -std=c11 -pthread -Iinclude
+
+all: loggen prueba_entorno prueba_ncurses
+
+loggen: src/loggen.c
+	$(CC) $(CFLAGS) src/loggen.c -o loggen
+
+prueba_entorno: src/prueba_entorno.c
+	$(CC) $(CFLAGS) src/prueba_entorno.c -o prueba_entorno
+
+prueba_ncurses: src/prueba_ncurses.c
+	$(CC) $(CFLAGS) src/prueba_ncurses.c -o prueba_ncurses -lncurses
+
+gen: loggen
+	./loggen
+
+run: prueba_entorno
+	./prueba_entorno
+
+clean:
+	rm -f loggen prueba_entorno prueba_ncurses logpulse *.o src/*.o
+
+.PHONY: all gen run clean
