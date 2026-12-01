@@ -1,0 +1,22 @@
+# Ejecutables
+logpulse
+loggen
+prueba_entorno
+prueba_ncurses
+
+# Archivos objeto
+*.o
+
+# Archivos temporales
+*.tmp
+*.swp
+*~
+
+# Resultados generados
+results/*.csv
+
+# Logs muy grandes
+logs/*.log
+
+# Configuraciones personales
+.vscode/settings.json
