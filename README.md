@@ -69,3 +69,44 @@ Añadir registro inválido:
 Ejecutar:
 
     ./stats_test logs/stats_test.log
+
+## Procesamiento concurrente
+
+LogPulse implementa un modelo productor-consumidor
+mediante hilos POSIX (pthread).
+
+### Componentes
+
+- Un hilo productor lee el archivo y utiliza el parser.
+- Un buffer circular de tamaño limitado permite intercambiar registros.
+- Tres hilos consumidores procesan los registros.
+- Mutex protege el buffer y las estadísticas compartidas.
+- Variables de condición coordinan al productor y consumidores.
+
+### Sincronización
+
+Se utilizan:
+
+- pthread_mutex_t
+- pthread_cond_t
+- pthread_cond_wait
+- pthread_cond_signal
+- pthread_cond_broadcast
+
+### Ejecutar la prueba
+
+Compilar:
+
+    make concurrent_test
+
+Generar 10.000 registros:
+
+    ./loggen -r 0 -n 10000 -o logs/concurrent_test.log
+
+Ejecutar:
+
+    ./concurrent_test logs/concurrent_test.log
+
+Comparar con el procesamiento secuencial:
+
+    ./stats_test logs/concurrent_test.log
