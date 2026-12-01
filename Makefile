@@ -2,7 +2,7 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -Wpedantic -std=c11 -pthread -Iinclude
 
-all: loggen parser_test stats_test concurrent_test ipc_test prueba_entorno prueba_ncurses
+all: loggen parser_test stats_test concurrent_test ipc_test sem_test prueba_entorno prueba_ncurses
 
 loggen: src/loggen.c
 	$(CC) $(CFLAGS) src/loggen.c -o loggen
@@ -26,9 +26,9 @@ run: prueba_entorno
 	./prueba_entorno
 
 clean:
-	rm -f loggen parser_test stats_test concurrent_test ipc_test prueba_entorno prueba_ncurses logpulse *.o src/*.o
+	rm -f loggen parser_test stats_test concurrent_test ipc_test sem_test prueba_entorno prueba_ncurses logpulse *.o src/*.o
 
-.PHONY: all gen run test_parser test_stats test_concurrent test_ipc clean
+.PHONY: all gen run test_parser test_stats test_concurrent test_ipc test_sem clean
 
 stats_test: src/parser.c src/stats.c src/prueba_estadisticas.c include/parser.h include/stats.h
 	$(CC) $(CFLAGS) src/parser.c src/stats.c src/prueba_estadisticas.c -o stats_test
@@ -47,3 +47,9 @@ ipc_test: src/prueba_ipc.c include/ipc.h
 
 test_ipc: ipc_test
 	./ipc_test
+
+sem_test: src/prueba_semaforo.c
+	$(CC) $(CFLAGS) src/prueba_semaforo.c -o sem_test
+
+test_sem: sem_test
+	./sem_test
