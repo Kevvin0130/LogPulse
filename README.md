@@ -154,3 +154,22 @@ Compilación:
 Ejecución:
 
     ./live_monitor logs/access.log
+
+## Monitoreo y rotacion de logs
+
+LogPulse utiliza inotify para detectar modificaciones,
+creaciones, eliminaciones y movimientos de archivos.
+
+El monitor de rotacion observa el directorio del log
+y detecta cuando el archivo activo es reemplazado.
+
+Esto permite reabrir el nuevo archivo y continuar
+el monitoreo sin reiniciar el programa.
+
+Compilacion:
+
+    make rotation_monitor
+
+Ejecucion:
+
+    ./rotation_monitor logs/access.log

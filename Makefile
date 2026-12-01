@@ -2,7 +2,7 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -Wpedantic -std=c11 -pthread -Iinclude
 
-all: loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor prueba_entorno prueba_ncurses
+all: loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor prueba_entorno prueba_ncurses
 
 loggen: src/loggen.c
 	$(CC) $(CFLAGS) src/loggen.c -o loggen
@@ -26,9 +26,9 @@ run: prueba_entorno
 	./prueba_entorno
 
 clean:
-	rm -f loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor prueba_entorno prueba_ncurses logpulse *.o src/*.o
+	rm -f loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor prueba_entorno prueba_ncurses logpulse *.o src/*.o
 
-.PHONY: all gen run test_parser test_stats test_concurrent test_ipc test_sem test_pipe test_benchmark test_live clean
+.PHONY: all gen run test_parser test_stats test_concurrent test_ipc test_sem test_pipe test_benchmark test_live test_rotation clean
 
 stats_test: src/parser.c src/stats.c src/prueba_estadisticas.c include/parser.h include/stats.h
 	$(CC) $(CFLAGS) src/parser.c src/stats.c src/prueba_estadisticas.c -o stats_test
@@ -71,3 +71,9 @@ live_monitor: src/monitor_live.c
 
 test_live: live_monitor
 	./live_monitor logs/access.log
+
+rotation_monitor: src/monitor_rotacion.c
+	$(CC) $(CFLAGS) src/monitor_rotacion.c -o rotation_monitor
+
+test_rotation: rotation_monitor
+	./rotation_monitor logs/access.log
