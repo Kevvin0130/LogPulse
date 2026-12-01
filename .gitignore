@@ -3,6 +3,7 @@ logpulse
 loggen
 prueba_entorno
 prueba_ncurses
+parser_test
 
 # Archivos objeto
 *.o
