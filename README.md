@@ -110,3 +110,25 @@ Ejecutar:
 Comparar con el procesamiento secuencial:
 
     ./stats_test logs/concurrent_test.log
+
+## Procesos y memoria compartida (IPC)
+
+LogPulse implementa una demostración de comunicación
+entre procesos mediante:
+
+- fork(): creación del proceso hijo.
+- waitpid(): espera y recolección del estado del hijo.
+- shm_open(): creación del objeto de memoria compartida.
+- ftruncate(): establecimiento del tamaño.
+- mmap(): mapeo de memoria compartida.
+- munmap(): liberación del mapeo.
+- shm_unlink(): eliminación del objeto compartido.
+
+El proceso hijo realiza un cálculo y almacena el resultado
+en memoria compartida. El proceso padre espera su finalización
+y recupera los datos.
+
+### Ejecutar la prueba
+
+    make ipc_test
+    ./ipc_test
