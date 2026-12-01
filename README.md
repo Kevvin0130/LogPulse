@@ -132,3 +132,25 @@ y recupera los datos.
 
     make ipc_test
     ./ipc_test
+
+## Monitoreo en vivo
+
+LogPulse utiliza inotify para detectar modificaciones en archivos de
+logs en Linux.
+
+El monitor puede leer el contenido existente y detectar nuevas
+líneas añadidas al archivo.
+
+Eventos considerados:
+
+- IN_MODIFY
+- IN_MOVE_SELF
+- IN_DELETE_SELF
+
+Compilación:
+
+    make live_monitor
+
+Ejecución:
+
+    ./live_monitor logs/access.log
