@@ -173,3 +173,36 @@ Compilacion:
 Ejecucion:
 
     ./rotation_monitor logs/access.log
+
+## Dashboard interactivo
+
+LogPulse cuenta con una interfaz interactiva desarrollada
+con ncurses.
+
+Permite visualizar:
+
+- Solicitudes totales.
+- Solicitudes por segundo.
+- Códigos HTTP.
+- Bytes procesados.
+- Registros inválidos.
+- Top 10 IP.
+- Top 10 URLs.
+- URLs con mayor latencia promedio.
+
+Controles:
+
+- q: salir
+- p: pausar o reanudar
+- e: exportar estadísticas a CSV
+
+Compilación:
+
+    make dashboard
+
+Ejecución:
+
+    ./dashboard logs/access.log
+
+El dashboard actualiza sus estadísticas periódicamente
+y permite exportarlas a results/dashboard_export.csv.

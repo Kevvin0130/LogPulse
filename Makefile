@@ -2,7 +2,7 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -Wpedantic -std=c11 -pthread -Iinclude
 
-all: loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor prueba_entorno prueba_ncurses
+all: loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor dashboard prueba_entorno prueba_ncurses
 
 loggen: src/loggen.c
 	$(CC) $(CFLAGS) src/loggen.c -o loggen
@@ -26,9 +26,9 @@ run: prueba_entorno
 	./prueba_entorno
 
 clean:
-	rm -f loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor prueba_entorno prueba_ncurses logpulse *.o src/*.o
+	rm -f loggen parser_test stats_test concurrent_test ipc_test sem_test pipe_test benchmark_test live_monitor rotacion_monitor dashboard prueba_entorno prueba_ncurses logpulse *.o src/*.o
 
-.PHONY: all gen run test_parser test_stats test_concurrent test_ipc test_sem test_pipe test_benchmark test_live test_rotation clean
+.PHONY: all gen run test_parser test_stats test_concurrent test_ipc test_sem test_pipe test_benchmark test_live test_rotation test_dashboard clean
 
 stats_test: src/parser.c src/stats.c src/prueba_estadisticas.c include/parser.h include/stats.h
 	$(CC) $(CFLAGS) src/parser.c src/stats.c src/prueba_estadisticas.c -o stats_test
@@ -77,3 +77,9 @@ rotation_monitor: src/monitor_rotacion.c
 
 test_rotation: rotation_monitor
 	./rotation_monitor logs/access.log
+
+dashboard: src/dashboard.c src/parser.c src/stats.c include/parser.h include/stats.h
+	$(CC) $(CFLAGS) src/dashboard.c src/parser.c src/stats.c -o dashboard -lncurses
+
+test_dashboard: dashboard
+	./dashboard logs/access.log
